@@ -53,7 +53,7 @@ LiCSBAS_plot_ts.py [-i cum[_filt].h5] [--i2 cum*.h5] [-m yyyymmdd] [-d results_d
  -i    Input cum hdf5 file (Default: ./cum_filt.h5 or ./cum.h5)
  --i2  Input 2nd cum hdf5 file
        (Default: cum.h5 if -i cum_filt.h5, otherwise none)
- -m    Refereference (master) date for time series (Default: first date)
+ -m Reference (master) date for time series (Default: first date)
  -d    Directory containing noise indices (e.g., mask, coh_avg, etc.)
        (Default: "results" at the same dir as cum[_filt].h5)
  -u    Input U.geo file to show incidence angle (Default: ../GEOCml*/U.geo)
@@ -83,6 +83,31 @@ This script displays the velocity, cumulative displacement, and noise indices, a
 
 [Demonstration Video (High resolution mp4, 20MB)](https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS2/images/LiCSBAS_plot_ts.py_demo.mp4)
 
+## LiCSBAS_cum2csv.py
+
+```
+LiCSBAS_cum2csv.py [-h] [-i INPUT] [-o OUTPUT] [-r REFAREA]
+                          [--ref_geo REF_GEO] [--nomask] [--crop CROP]
+                          [--crop_geo CROP_GEO]]
+
+  -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        Input cum*.h5 file (default: cum_filt.h5)
+  -o OUTPUT, --output OUTPUT
+                        Output CSV file (default: cum_filt.csv)
+  -r REFAREA, --refarea REFAREA
+                        Reference area x1:x2/y1:y2
+  --ref_geo REF_GEO     Reference area in geographical coordinates
+                        lon1/lon2/lat1/lat2
+  --nomask              Do not apply mask
+  --crop CROP           Crop area x1:x2/y1:y2
+  --crop_geo CROP_GEO   Crop area in geographical coordinates lon1/lon2/lat1/lat2
+```
+
+This script outputs csv file containing all time series data from cum*.h5. The output csv can be opened in QGIS (as a delimited text layer) and the time series can be interactively plotted by InSAR Explorer plugin (https://insar-explorer.readthedocs.io/en/latest/).
+
+<img width="700" alt="InSAR Explorer Screenshot" src="https://github.com/user-attachments/assets/5b179812-3d31-4dbd-b492-d61f36109a57" />
+
 ## LiCSBAS_profile.py
 
 ```
@@ -111,14 +136,14 @@ LiCSBAS_plot_network.py -i ifg_list -b bperp_list [-o outpngfile] [-r bad_ifg_li
 
  -i  Text file of ifg list (format: yyymmdd_yyyymmdd)
  -b  Text file of bperp list (format: yyyymmdd yyyymmdd bperp dt)
- -o  Output image file (Default: netowrk.png)
+ -o  Output image file (Default: network.png)
      Available file formats: png, ps, pdf, or svg
      (see manual for matplotlib.pyplot.savefig)
  -r  Text file of bad ifg list to be plotted with red lines (format: yyymmdd_yyyymmdd)
  --not_plot_bad  Not plot bad ifgs with red lines
 ```
 
-This script creates a png file (or in other formats) of SB network. A Gap of the network are denoted by a black vertical line if a gap exist. Bad ifgs can be denoted by red lines.
+This script creates a png file (or in other formats) of SB network. A gap in the network is denoted by a black vertical line if a gap exists. Bad ifgs can be denoted by red lines.
 
 <img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS2/images/network.png"  height="250">
 
@@ -145,13 +170,13 @@ LiCSBAS_color_geotiff2tiles.py -i infile [-o outdir] [--zmin int] [--zmax int]
            Available only in gdal>=2.3
 ```
 
-This script generates directory with TMS tiles using [gdal2tiles.py](https://gdal.org/programs/gdal2tiles.html).
+This script generates a directory with TMS tiles using [gdal2tiles.py](https://gdal.org/programs/gdal2tiles.html).
 
 ## [Prototype] LiCSBAS_out2nc.py
 
 Prototype code available [here](https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS2/documents/LiCSBAS_out2nc.py), thanks to Dr. Milan Lazecký.
 
-This script outputs a standard NetCDF4 file using LiCSBAS results, which can be directly read by QGIS. Modules xarray and rioxarray are required. A QGIS plugin "Temporal/Spectral Profile Tool" can plot the time series at an selected point.
+This script outputs a standard NetCDF4 file using LiCSBAS results, which can be directly read by QGIS. Modules xarray and rioxarray are required. A QGIS plugin "Temporal/Spectral Profile Tool" can plot the time series at a selected point.
 
 <img src="https://raw.githubusercontent.com/wiki/yumorishita/LiCSBAS2/images/TSProfileTool1.png"  width="700">
 
