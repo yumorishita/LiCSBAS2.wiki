@@ -21,7 +21,7 @@ For example, NISAR products can be prepared by
 area="37.2 38.1 138.7 139.4"
 track=38
 ariaDownload.py -t $track -b "$area" --mission NISAR
-ariaTSsetup.py -f 'products/*' -b "$area" -l 'unwrappedPhase,coherence,amplitude,lookAngle' -of GTiff
+ariaTSsetup.py -f 'products/*' -b "$area" -l 'unwrappedPhase,coherence,amplitude' -of GTiff
 ```
 
 For Sentinel-1 products,
@@ -29,7 +29,7 @@ For Sentinel-1 products,
 ```
 area="35.3 35.6 140.2 140.5"
 ariaDownload.py -t 46 -b "$area" -s 20230101 -e 20230301
-ariaTSsetup.py -f 'products/*' -b "$area" -l 'unwrappedPhase,coherence,amplitude,lookAngle' -of GTiff
+ariaTSsetup.py -f 'products/*' -b "$area" -l 'unwrappedPhase,coherence,amplitude' -of GTiff
 ```
 
 ## 2.7.2 Convert to LiCSBAS format
